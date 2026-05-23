@@ -1,0 +1,16 @@
+Root cause found:
+- study_data.csv currently does NOT have headers Date,Subject,Hours.
+- It contains a row only: 2026-05-23,cn,4.0
+
+Why stats/graph fail:
+- pandas reads that first row as headers, so columns become ['2026-05-23','cn','4.0'] instead of Date/Subject/Hours.
+
+Fix:
+1) Delete study_data.csv
+2) Run the program and choose:
+   1) Add Study Session
+3) Then choose:
+   3) Show Statistics
+   4) Generate Graph
+
+This will recreate study_data.csv with correct headers.
